@@ -37,6 +37,11 @@ for js_path in sorted((site / "assets").glob("index-*.js")):
             "useState(()=>[...(window.__CUSTOM_PHOTOS__||[]) ])",
             1,
         )
+        text = text.replace(
+            "添加照片后，相框会出现在树旁。照片仅保存在当前浏览器。",
+            "树旁的金色相框就是这些照片，点一下可以翻转放大。",
+            1,
+        )
         js_path.write_text(text, encoding="utf-8")
         patched += 1
 
