@@ -1,0 +1,16 @@
+[
+  {"id": "custom-1", "name": "我们的照片", "url": "./photos/memory-1.webp", "remote": "https://aka.doubaocdn.com/s/b6KlFWxWt7"},
+  {"id": "custom-2", "name": "我们的合照", "url": "./photos/memory-2.webp", "remote": "https://aka.doubaocdn.com/s/WWiJap5TaK"},
+  {"id": "custom-3", "name": "手绘史迪奇", "url": "./photos/memory-3.webp", "remote": "https://aka.doubaocdn.com/s/m0eaT8yIbJ"},
+  {"id": "custom-4", "name": "快乐", "url": "./photos/memory-4.webp", "remote": "https://aka.doubaocdn.com/s/lqb4TVJkC1"},
+  {"id": "custom-5", "name": "镜子自拍", "url": "./photos/memory-5.webp", "remote": "https://aka.doubaocdn.com/s/Qp8OajbV8V"},
+  {"id": "custom-6", "name": "牵手", "url": "./photos/memory-6.webp", "remote": "https://aka.doubaocdn.com/s/Vtac7am5Pf"},
+  {"id": "custom-7", "name": "长椅", "url": "./photos/memory-7.webp", "remote": "https://aka.doubaocdn.com/s/ssSiWCCcKU"},
+  {"id": "custom-8", "name": "橘猫", "url": "./photos/memory-8.webp", "remote": "https://aka.doubaocdn.com/s/VdNfVjJVhv"},
+  {"id": "custom-9", "name": "他", "url": "./photos/memory-9.webp", "remote": "https://aka.doubaocdn.com/s/BGSSOtNSup"},
+  {"id": "custom-10", "name": "帕恰狗", "url": "./photos/memory-10.webp", "remote": "https://aka.doubaocdn.com/s/WstvfRKTOb"},
+  {"id": "custom-11", "name": "麦旋风", "url": "./photos/memory-11.webp", "remote": "https://aka.doubaocdn.com/s/DiawBsZbAR"},
+  {"id": "custom-12", "name": "散步", "url": "./photos/memory-12.webp", "remote": "https://aka.doubaocdn.com/s/SxltLqXlhX"},
+  {"id": "custom-13", "name": "史迪奇", "url": "./photos/memory-13.webp", "remote": "https://aka.doubaocdn.com/s/3yIq3XtdiW"},
+  {"id": "custom-14", "name": "十指相扣", "url": "./photos/memory-14.webp", "remote": "https://aka.doubaocdn.com/s/eqhzOupKA7"}
+]
