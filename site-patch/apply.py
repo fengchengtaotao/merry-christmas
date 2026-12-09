@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""把定制照片挂进构建产物：注入相册数据并默认相册改为只显示自定义照片。"""
+"""把定制照片挂进构建产物：注入相册数据，并让默认相册只显示这些照片。"""
+import json
 import pathlib
 import sys
 
 site = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
+repo = pathlib.Path(__file__).resolve().parent.parent
+photos = json.loads((repo / "site-patch" / "photos.json").read_text(encoding="utf-8"))
 
-for name in ("memory-%d.webp" % i for i in range(1, 6)):
-    if not (site / "photos" / name).exists():
-        sys.exit("error: photos/%s missing" % name)
+for item in photos:
+    fname = item["url"].rsplit("/", 1)[-1]
+    if not (site / "photos" / fname).exists():
+        sys.exit("error: photos/%s missing" % fname)
 
-snippet = """    <script>
-      window.__CUSTOM_PHOTOS__ = [
-        { id: "custom-1", name: "我们的照片", url: "./photos/memory-1.webp", default: true },
-        { id: "custom-2", name: "我们的合照", url: "./photos/memory-2.webp", default: true },
-        { id: "custom-3", name: "手绘史迪奇", url: "./photos/memory-3.webp", default: true },
-        { id: "custom-4", name: "快乐", url: "./photos/memory-4.webp", default: true },
-        { id: "custom-5", name: "镜子自拍", url: "./photos/memory-5.webp", default: true }
-      ];
-    </script>
-"""
+lines = ",\n".join(
+    '        { id: "%s", name: "%s", url: "%s", default: true }'
+    % (p["id"], p["name"], p["url"])
+    for p in photos
+)
+snippet = (
+    "    <script>\n"
+    "      window.__CUSTOM_PHOTOS__ = [\n"
+    + lines
+    + "\n      ];\n"
+    "    </script>\n"
+)
 
 html_path = site / "index.html"
 html = html_path.read_text(encoding="utf-8")
