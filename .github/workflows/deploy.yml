@@ -21,6 +21,8 @@ jobs:
       PHOTO_1: https://aka.doubaocdn.com/s/b6KlFWxWt7
       PHOTO_2: https://aka.doubaocdn.com/s/WWiJap5TaK
       PHOTO_3: https://aka.doubaocdn.com/s/m0eaT8yIbJ
+      PHOTO_4: https://aka.doubaocdn.com/s/lqb4TVJkC1
+      PHOTO_5: https://aka.doubaocdn.com/s/Qp8OajbV8V
     steps:
       - uses: actions/checkout@v4
       - name: Fetch site files
@@ -34,7 +36,7 @@ jobs:
         run: |
           mkdir -p _site/photos
           live="https://fengchengtaotao.github.io/merry-christmas/photos"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             var="PHOTO_$i"
             curl -fsSL --retry 2 --max-time 60 "${!var}" -o "_site/photos/memory-$i.webp" \
               || curl -fsSL --retry 2 --max-time 60 "$live/memory-$i.webp" -o "_site/photos/memory-$i.webp"
