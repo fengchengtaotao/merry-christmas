@@ -20,7 +20,7 @@ jobs:
     env:
       PHOTO_1: https://aka.doubaocdn.com/s/b6KlFWxWt7
       PHOTO_2: https://aka.doubaocdn.com/s/WWiJap5TaK
-      PHOTO_3: https://aka.doubaocdn.com/s/fEnVFN0lGJ
+      PHOTO_3: https://aka.doubaocdn.com/s/1IAdj8GI7V
     steps:
       - uses: actions/checkout@v4
       - name: Fetch site files
