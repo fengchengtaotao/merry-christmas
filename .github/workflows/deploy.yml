@@ -23,13 +23,14 @@ jobs:
       - name: Fetch upstream site
         run: |
           curl -fsSL "https://codeload.github.com/guoshanshan520/christmas-tree/tar.gz/bb7f56f26d6e03ef1cce4c40fb11390c18842400" -o site.tar.gz
-          mkdir -p _site
+          mkdir -p _site/photos
           tar -xzf site.tar.gz -C _site --strip-components=1
           rm -rf _site/.github _site/netlify _site/netlify.toml _site/tree-morph.html _site/camera-test.html _site/serve.mjs _site/package.json _site/README.md
           rm -f _site/启动极光圣诞.bat _site/使用说明.txt
 
       - name: Add memory photos
         run: |
+          mkdir -p _site/photos
           python3 - <<'PY' > /tmp/list.txt
           import json
           import pathlib
@@ -45,7 +46,7 @@ jobs:
             [ -z "$name" ] && continue
             ok=0
             for u in "$remote" "$mirror" "$remote" "$mirror"; do
-              if curl -fsSL --connect-timeout 20 -m 60 "$u" -o "_site/photos/$name"; then
+              if curl -fsSL --connect-timeout 20 -m 60 "$u" -o "_site/photos/$name" && [ -s "_site/photos/$name" ]; then
                 ok=1
                 echo "ok $name $u"
                 break
