@@ -30,7 +30,7 @@ for js_path in sorted((site / "assets").glob("index-*.js")):
     if "useState(lg)" in text:
         text = text.replace(
             "useState(lg)",
-            "useState(()=>[...lg().slice(0,2),...(window.__CUSTOM_PHOTOS__||[])]) ",
+            "useState(()=>[...lg().slice(0,2),...(window.__CUSTOM_PHOTOS__||[]) ])",
             1,
         )
         js_path.write_text(text, encoding="utf-8")
