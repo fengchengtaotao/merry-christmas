@@ -17,7 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PHOTO_URL: https://aka.doubaocdn.com/s/b6KlFWxWt7
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch site files
         run: |
           curl -fsSL "https://codeload.github.com/guoshanshan520/christmas-tree/tar.gz/bb7f56f26d6e03ef1cce4c40fb11390c18842400" -o site.tar.gz
@@ -25,6 +28,13 @@ jobs:
           tar -xzf site.tar.gz -C _site --strip-components=1
           rm -rf _site/.github _site/netlify _site/netlify.toml _site/package.json _site/serve.mjs _site/camera-test.html _site/tree-morph.html _site/README.md
           rm -f _site/启动极光圣诞.bat _site/使用说明.txt
+      - name: Add memory photo
+        run: |
+          mkdir -p _site/photos
+          curl -fsSL "$PHOTO_URL" -o _site/photos/memory-1.webp
+          ls -l _site/photos
+      - name: Patch gallery
+        run: python3 site-patch/apply.py _site
       - uses: actions/configure-pages@v5
         with:
           enablement: true
