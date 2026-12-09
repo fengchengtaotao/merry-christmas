@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把定制照片挂进构建产物：注入相册数据并改写默认相册初始化。"""
+"""把定制照片挂进构建产物：注入相册数据并默认相册改为只显示自定义照片。"""
 import pathlib
 import sys
 
@@ -32,7 +32,7 @@ for js_path in sorted((site / "assets").glob("index-*.js")):
     if "useState(lg)" in text:
         text = text.replace(
             "useState(lg)",
-            "useState(()=>[...lg().slice(0,2),...(window.__CUSTOM_PHOTOS__||[]) ])",
+            "useState(()=>[...(window.__CUSTOM_PHOTOS__||[]) ])",
             1,
         )
         js_path.write_text(text, encoding="utf-8")
