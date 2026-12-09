@@ -18,7 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PHOTO_URL: https://aka.doubaocdn.com/s/b6KlFWxWt7
+      PHOTO_1: https://aka.doubaocdn.com/s/b6KlFWxWt7
+      PHOTO_2: https://aka.doubaocdn.com/s/WWiJap5TaK
+      PHOTO_3: https://aka.doubaocdn.com/s/fEnVFN0lGJ
     steps:
       - uses: actions/checkout@v4
       - name: Fetch site files
@@ -28,10 +30,15 @@ jobs:
           tar -xzf site.tar.gz -C _site --strip-components=1
           rm -rf _site/.github _site/netlify _site/netlify.toml _site/package.json _site/serve.mjs _site/camera-test.html _site/tree-morph.html _site/README.md
           rm -f _site/启动极光圣诞.bat _site/使用说明.txt
-      - name: Add memory photo
+      - name: Add memory photos
         run: |
           mkdir -p _site/photos
-          curl -fsSL "$PHOTO_URL" -o _site/photos/memory-1.webp
+          live="https://fengchengtaotao.github.io/merry-christmas/photos"
+          for i in 1 2 3; do
+            var="PHOTO_$i"
+            curl -fsSL --retry 2 --max-time 60 "${!var}" -o "_site/photos/memory-$i.webp" \
+              || curl -fsSL --retry 2 --max-time 60 "$live/memory-$i.webp" -o "_site/photos/memory-$i.webp"
+          done
           ls -l _site/photos
       - name: Patch gallery
         run: python3 site-patch/apply.py _site
