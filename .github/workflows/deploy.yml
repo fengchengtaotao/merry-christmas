@@ -30,31 +30,37 @@ jobs:
 
       - name: Add memory photos
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' > /tmp/list.txt
           import json
           import pathlib
-          import urllib.request
 
           photos = json.loads(pathlib.Path("site-patch/photos.json").read_text(encoding="utf-8"))
-          out = pathlib.Path("_site/photos")
-          out.mkdir(parents=True, exist_ok=True)
           mirror = "https://fengchengtaotao.github.io/merry-christmas/photos/"
           for item in photos:
               name = item["url"].rsplit("/", 1)[-1]
-              sources = [item["remote"], mirror + name]
-              for src in sources:
-                  try:
-                      req = urllib.request.Request(src, headers={"User-Agent": "curl/8.5.0"})
-                      with urllib.request.urlopen(req, timeout=60) as resp:
-                          body = resp.read()
-                      (out / name).write_bytes(body)
-                      print("ok", name, len(body), src)
-                      break
-                  except Exception as exc:
-                      print("fail", src, exc)
-              else:
-                  raise SystemExit("cannot fetch " + name)
+              print(item["remote"], mirror + name, name)
           PY
+          missing=0
+          while read -r remote mirror name; do
+            [ -z "$name" ] && continue
+            ok=0
+            for u in "$remote" "$mirror" "$remote" "$mirror"; do
+              if curl -fsSL --connect-timeout 20 -m 60 "$u" -o "_site/photos/$name"; then
+                ok=1
+                echo "ok $name $u"
+                break
+              fi
+              sleep 2
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "MISSING $name"
+              missing=$((missing + 1))
+            fi
+          done < /tmp/list.txt
+          if [ "$missing" -ne 0 ]; then
+            echo "$missing photo(s) missing"
+            exit 1
+          fi
 
       - name: Patch gallery
         run: python3 site-patch/apply.py _site
