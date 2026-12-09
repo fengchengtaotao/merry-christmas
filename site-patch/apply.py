@@ -5,13 +5,15 @@ import sys
 
 site = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
-photo = site / "photos" / "memory-1.webp"
-if not photo.exists():
-    sys.exit("error: photos/memory-1.webp missing")
+for name in ("memory-1.webp", "memory-2.webp", "memory-3.webp"):
+    if not (site / "photos" / name).exists():
+        sys.exit("error: photos/%s missing" % name)
 
 snippet = """    <script>
       window.__CUSTOM_PHOTOS__ = [
-        { id: "custom-1", name: "我们的照片", url: "./photos/memory-1.webp", default: true }
+        { id: "custom-1", name: "我们的照片", url: "./photos/memory-1.webp", default: true },
+        { id: "custom-2", name: "我们的合照", url: "./photos/memory-2.webp", default: true },
+        { id: "custom-3", name: "手绘史迪奇", url: "./photos/memory-3.webp", default: true }
       ];
     </script>
 """
